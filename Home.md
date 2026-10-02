@@ -286,7 +286,7 @@ Direcciones de los videos (se escriben como texto para copiarlas):
  
 - **Demostración en CODESYS:** `https://youtu.be/ThIX0QsN8Qc`
 - **Demostración en OpenPLC:** `https://youtu.be/Uey78j3bVbQ`
-El video completo también se entrega en la actividad de Teams.
+- **Demostración del montaje físico (Arduino Uno):** `https://youtu.be/TQDX2l1tW3I`
  
 ---
  
