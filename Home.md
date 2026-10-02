@@ -1,4 +1,4 @@
-# Monitoreo del nivel de un tanque de líquido químico con PLC
+# Monitoreo del nivel de un tanque de líquido químico ACP
  
 **Autor:** Camilo Ramírez Fernández
 **Universidad:** Universidad de La Sabana
