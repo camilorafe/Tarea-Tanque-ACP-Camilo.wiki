@@ -163,8 +163,6 @@ Renglón 5 (H5): error de sensor
  
 **Nota sobre el renglón 5:** en CODESYS el error se implementó como "ninguna de las otras cuatro lámparas está encendida". Como en cada combinación válida se enciende exactamente una de H1 a H4, esta condición solo se cumple en las combinaciones imposibles, y es equivalente a la ecuación simplificada del mapa de Karnaugh. Por eso el renglón de error va **después** de los otros cuatro, ya que el PLC ejecuta el programa de arriba hacia abajo.
  
-*[Insertar aquí: captura del ladder completo en CODESYS]*
- 
 ### 3.3 HMI (interfaz humano-máquina)
  
 Se creó una visualización llamada `HMI_Tanque` dentro del mismo proyecto. Contiene:
@@ -174,8 +172,6 @@ Se creó una visualización llamada `HMI_Tanque` dentro del mismo proyecto. Cont
 - **Etiquetas de texto** junto a cada sensor y cada lámpara.
 - **Un tanque** con tres niveles de líquido que aparecen y desaparecen según el estado de los sensores B1, B2 y B3.
 Cada elemento está conectado a su variable del programa mediante la propiedad *Variable* (interruptores y lámparas) o *Invisible* (niveles del líquido).
- 
-*[Insertar aquí: captura del HMI en CODESYS]*
  
 ### 3.4 Simulación
  
@@ -216,8 +212,6 @@ El programa usa los mismos cinco renglones. Los renglones de H1 a H4 son idénti
  
 Es decir: `(B3 y no B2) o (B3 y no B1) o (B2 y no B1)`.
  
-*[Insertar aquí: captura del ladder en OpenPLC Editor]*
- 
 ### 4.3 Validación en el simulador
  
 El programa se compiló sin errores para el destino *OpenPLC Simulator* y se probó con el depurador: los contactos y bobinas cambian de color según su valor, y las variables se pueden forzar a TRUE o FALSE para recorrer las combinaciones.
@@ -237,8 +231,6 @@ El programa se compiló sin errores para el destino *OpenPLC Simulator* y se pro
 | 5 | Resistencias de 220 Ω | Limitan la corriente de cada LED |
 | 1 | Cable USB | Alimentación y programación |
  
-*[Confirmar: valores de resistencias y colores de LED realmente usados]*
- 
 **Esquema de conexiones:**
  
 ```
@@ -257,8 +249,6 @@ Salidas (x5, pines 7 a 11):
  
 Cuando el interruptor está cerrado, el pin recibe 5 V y se lee como 1 (el sensor detecta líquido). Cuando está abierto, la resistencia a GND mantiene el pin en 0. Cada salida enciende su LED cuando la variable correspondiente vale TRUE.
  
-*[Insertar aquí: foto del montaje y esquema de conexiones]*
- 
 ---
  
 ## 5. Pruebas y resultados
@@ -275,8 +265,6 @@ Se recorrieron las 8 combinaciones posibles de sensores. En todas se encendió u
 | 5 | 1 | 0 | 1 | H5 (error) | ✅ | ✅ | [completar] |
 | 6 | 1 | 1 | 0 | H5 (error) | ✅ | ✅ | [completar] |
 | 7 | 1 | 1 | 1 | H3 (muy alto) | ✅ | ✅ | [completar] |
- 
-*[Insertar aquí: una captura de una prueba normal (por ejemplo la fila 3, con H1 encendida) y una de error (por ejemplo la fila 5, con H5 encendida)]*
  
 ---
  
