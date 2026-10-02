@@ -266,6 +266,8 @@ Se recorrieron las 8 combinaciones posibles de sensores. En todas se encendió u
 | 6 | 1 | 1 | 0 | H5 (error) | ✅ | ✅ | [completar] |
 | 7 | 1 | 1 | 1 | H3 (muy alto) | ✅ | ✅ | [completar] |
  
+<img width="342" height="326" alt="image" src="https://github.com/user-attachments/assets/b9d5ad73-ecc6-450e-80e6-461d7a8b7c14" />
+
 ---
  
 ## 6. Videos de demostración
