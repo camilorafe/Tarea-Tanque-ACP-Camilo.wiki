@@ -218,7 +218,7 @@ El programa se compiló sin errores para el destino *OpenPLC Simulator* y se pro
  
 ### 4.4 Montaje con hardware real
  
-**Equipo usado:** Arduino Uno, programado desde OpenPLC Editor por cable USB.
+**Equipo usado:** Arduino Uno, programado desde OpenPLC Editor por cable USB c.
  
 **Componentes:**
  
@@ -226,7 +226,7 @@ El programa se compiló sin errores para el destino *OpenPLC Simulator* y se pro
 |---|---|---|
 | 1 | Arduino Uno | Controlador (ejecuta el programa de OpenPLC) |
 | 3 | Interruptores | Simulan los sensores B1, B2 y B3 |
-| 3 | Resistencias de 10 kΩ | Mantienen la entrada en 0 cuando el interruptor está abierto (pull-down) |
+| 3 | Resistencias de 10 kΩ | Mantienen la entrada en 0 cuando el interruptor está abierto |
 | 5 | LEDs | Lámparas H1 a H5 |
 | 5 | Resistencias de 220 Ω | Limitan la corriente de cada LED |
 | 1 | Cable USB | Alimentación y programación |
@@ -290,20 +290,16 @@ Se recorrieron las 8 combinaciones posibles de sensores. En todas se encendió u
 - El mapa de Karnaugh solo fue necesario para la salida de error. Las otras cuatro salidas corresponden a una única fila de la tabla de verdad y no se pueden simplificar más.
 - El mismo diseño funcionó en CODESYS y en OpenPLC. La diferencia fue la implementación del error: con ramas en paralelo en OpenPLC y con contactos negados en serie en CODESYS. Ambas son equivalentes.
 - Un sistema como este reduce el desperdicio de líquido, porque avisa antes de que el tanque se desborde o se quede vacío, y puede detectar un sensor dañado.
-- [completar: una o dos frases sobre lo aprendido o las dificultades en el montaje con hardware].
-**Posibles mejoras:** agregar una alarma sonora o parpadeante para H3 y H5, un botón de reinicio de errores, y conectar las válvulas de llenado y vaciado para cerrar el lazo de control.
  
 ---
  
 ## 8. Uso de herramientas de apoyo
  
-Durante el desarrollo de este proyecto utilicé Claude, un asistente de inteligencia artificial de Anthropic (referencia 6), como guía para aprender a usar herramientas que no conocía, como CODESYS y OpenPLC Editor (por ejemplo, para orientarme en sus menús y en cómo crear el proyecto, el ladder y la visualización). El montaje, las pruebas y la validación de cada parte los realicé yo en mi computador y con mi equipo.
+Durante el desarrollo de este proyecto utilicé Claude, un asistente de inteligencia artificial de Anthropic (referencia 6), como guía para aprender a usar herramientas que no conocía. El montaje, las pruebas y la validación de cada parte los realicé yo en mi computador y con mi equipo.
  
 ---
  
 ## 9. Referencias
- 
-Formato IEEE. **Revisar cada referencia antes de entregar.**
  
 [1] IEC, *Programmable controllers – Part 3: Programming languages*, IEC 61131-3, 2013.
  
@@ -316,5 +312,3 @@ Formato IEEE. **Revisar cada referencia antes de entregar.**
 [5] "OpenPLC Project." [Online]. Available: `https://openplcproject.com`
  
 [6] Anthropic, "Claude." [Online]. Available: `https://claude.ai`
- 
-[7] [completar: agregar 2 o 3 fuentes recientes (de los últimos 5 años) sobre IIoT o automatización con PLC abiertos].
