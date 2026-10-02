@@ -269,14 +269,18 @@ Se recorrieron las 8 combinaciones posibles de sensores. En todas se encendió u
 ---
  
 ## 6. Videos de demostración
- 
-Direcciones de los videos (se escriben como texto para copiarlas):
- 
-- **Demostración en CODESYS:** `https://youtu.be/ThIX0QsN8Qc`
-- **Demostración en OpenPLC:** `https://youtu.be/Uey78j3bVbQ`
-- **Demostración del montaje físico (Arduino Uno):** `https://youtu.be/TQDX2l1tW3I`
- 
----
+
+### Demostración en CODESYS
+
+[Ver video de demostración en CODESYS](https://youtu.be/ThIX0QsN8Qc)
+
+### Demostración en OpenPLC
+
+[Ver video de demostración en OpenPLC](https://youtu.be/Uey78j3bVbQ)
+
+### Montaje físico con Arduino Uno
+
+[Ver video del montaje físico](https://youtu.be/TQDX2l1tW3I)
  
 ## 7. Conclusiones
  
