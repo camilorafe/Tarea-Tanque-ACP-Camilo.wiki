@@ -238,17 +238,22 @@ Verificación hecha con la API de Ubidots mientras CODESYS estaba conectado (2 d
 | 0 | Estado inicial (interruptores en 111) | `plc_activo` = 1, `estado` = 3, `nivel` = 100 | Publicación correcta, CODESYS escribiendo ✅ |
 | 1 | `modo_remoto` = 1, `nivel_cmd` = 2 | `b1 b2 b3` = 1 1 0, `h1` = 1, `estado` = 2, `nivel` = 66, `plc_activo` = 1 | La orden de la nube llegó al puente, CODESYS la leyó como sensores, su ladder encendió H1 y el resultado volvió a la nube ✅ |
 
-| Verificación visual | Estado |
+**Dashboard de Ubidots** ("Gemelo digital tanque ACP"): widget *Tank*, *Indicators* `h1`..`h5`, *Switch* `modo_remoto` y *Slider* `nivel_cmd`. En la captura el switch está en ON y el slider en 2, es decir, el tanque está siendo gobernado desde la nube.
+
+| | |
 |---|---|
-| Esclavo `Modbus_TCP_Slave` en verde en el árbol de CODESYS | ⬜ captura pendiente |
-| Dashboard de Ubidots con el tanque, las lámparas y los mandos | ⬜ captura pendiente |
+| ![dashboard 1](img/val_dashboard_1.png) | ![dashboard 2](img/val_dashboard_2.png) |
+
+**Árbol de dispositivos de CODESYS** con el activo virtual en línea: `Device [Conectado] (CODESYS Control Win V3 x64)`, `Application [ejecutar]`, `HMI_Tanque` y, bajo `Ethernet`, el `Modbus_TCP_Client` (maestro) con el esclavo `Modbus_TCP_Server`, que representa al puente ESP32. En el momento de esta captura el emulador del puente estaba cerrado, por eso el esclavo muestra el triángulo rojo de "sin conexión"; con el puente abierto el icono pasa a verde, como se comprueba en las capturas de P5 (`PLC ACTIVO`, `clientes=1`).
+
+![árbol CODESYS](img/val_arbol_codesys.png)
 
 ---
 
 ## 5. Estado de la entrega y trabajo pendiente
 
 - **Hecho y verificado:** firmware del ESP32, emulador con el mismo contrato Modbus, cliente Ubidots, CODESYS Control Win V3 configurado como Modbus TCP Master y conectado al puente (P5), publicación y mando desde Ubidots (P6), pruebas automáticas P1 a P4 (todas pasan).
-- **Pendiente:** capturas del árbol de dispositivos y del dashboard; si se recupera el montaje, repetir P1 con el ESP32 real cambiando solo la IP en CODESYS.
+- **Pendiente:** si se recupera el montaje, repetir P1 con el ESP32 real cambiando solo la IP en CODESYS.
 - **Limitación conocida:** el montaje físico de RA2.3 ya no está disponible, por eso el activo físico se demuestra con el emulador. El firmware real está escrito con el mismo mapa de registros, pero no ha sido probado en placa.
 
 ---
