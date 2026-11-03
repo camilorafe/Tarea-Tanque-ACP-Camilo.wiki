@@ -218,21 +218,37 @@ Un ciclo completo (leer sensores, escribir lámparas, leer lámparas = 3 transac
 
 Con el ESP32 por WiFi se esperan decenas de milisegundos, muy por debajo de los 100 ms del ciclo configurado en CODESYS.
 
-### P5. Validación con CODESYS y Ubidots (checklist de la sustentación)
+### P5. Validación con CODESYS real (lazo físico → virtual → físico)
 
-| Verificación | Cómo se observa | Estado |
+Con CODESYS Control Win V3 conectado al puente por Modbus TCP (`127.0.0.1:502`, canales *Sensores* FC02 y *Lámparas* FC15 cada 100 ms) se accionaron los interruptores del panel y se observó, a la vez, la HMI de CODESYS (izquierda) y el panel del activo físico (derecha). En la barra inferior del panel se lee `PLC ACTIVO`: las lámparas que muestra son las coils que escribió CODESYS, no la lógica local.
+
+| Interruptores | HMI CODESYS + panel físico | Resultado |
 |---|---|---|
-| Esclavo `ESP32_Tanque` en verde en el árbol de CODESYS | Conexión Modbus establecida | ⬜ captura pendiente |
-| Pulsar B1 en el panel → `B1_Vacio` TRUE en CODESYS → H2 en la HMI → LED H2 en el panel | Lazo físico → virtual → físico | ⬜ captura pendiente |
-| Dashboard Ubidots muestra `estado`, `nivel` y las lámparas | Publicación IoT | ⬜ captura pendiente |
-| `modo_remoto` ON + `nivel_cmd` = 2 en Ubidots → HMI con dos niveles y H1 | Modificación desde IoT | ⬜ captura pendiente |
+| B1 = 1 | ![muy bajo](img/val_muy_bajo_h2.png) | `B1_Vacio` llega por Modbus, el ladder enciende `H2_MuyBajo`, la HMI pinta un nivel y el LED H2 del panel se enciende. Estado MUY_BAJO, 33 %. ✅ |
+| B1 = B2 = 1 | ![correcto](img/val_correcto_h1.png) | `H1_Correcto` en la HMI y en el panel. Estado CORRECTO, 66 %. ✅ |
+| B1 = B2 = B3 = 1 | ![muy alto](img/val_muy_alto_h3.png) | `H3_MuyAlto` en la HMI y en el panel. Estado MUY_ALTO, 100 %. ✅ |
+| B2 = B3 = 1, B1 = 0 | ![error](img/val_error_h5.png) | Combinación imposible: `H5_Error` en la HMI y LED H5 en el panel. Estado ERROR. ✅ |
+
+### P6. Publicación y mando desde Ubidots
+
+Verificación hecha con la API de Ubidots mientras CODESYS estaba conectado (2 de noviembre de 2026):
+
+| Paso | Acción en la nube | Valores leídos en Ubidots después | Resultado |
+|---|---|---|---|
+| 0 | Estado inicial (interruptores en 111) | `plc_activo` = 1, `estado` = 3, `nivel` = 100 | Publicación correcta, CODESYS escribiendo ✅ |
+| 1 | `modo_remoto` = 1, `nivel_cmd` = 2 | `b1 b2 b3` = 1 1 0, `h1` = 1, `estado` = 2, `nivel` = 66, `plc_activo` = 1 | La orden de la nube llegó al puente, CODESYS la leyó como sensores, su ladder encendió H1 y el resultado volvió a la nube ✅ |
+
+| Verificación visual | Estado |
+|---|---|
+| Esclavo `Modbus_TCP_Slave` en verde en el árbol de CODESYS | ⬜ captura pendiente |
+| Dashboard de Ubidots con el tanque, las lámparas y los mandos | ⬜ captura pendiente |
 
 ---
 
 ## 5. Estado de la entrega y trabajo pendiente
 
-- **Hecho y verificado:** firmware del ESP32, emulador con el mismo contrato Modbus, cliente Ubidots, guía de configuración de CODESYS, pruebas automáticas P1 a P4 (todas pasan).
-- **Pendiente para la sustentación:** capturas de la HMI de CODESYS conectada al puente y del dashboard de Ubidots (P5); si se recupera el montaje, repetir P1 con el ESP32 real cambiando solo la IP.
+- **Hecho y verificado:** firmware del ESP32, emulador con el mismo contrato Modbus, cliente Ubidots, CODESYS Control Win V3 configurado como Modbus TCP Master y conectado al puente (P5), publicación y mando desde Ubidots (P6), pruebas automáticas P1 a P4 (todas pasan).
+- **Pendiente:** capturas del árbol de dispositivos y del dashboard; si se recupera el montaje, repetir P1 con el ESP32 real cambiando solo la IP en CODESYS.
 - **Limitación conocida:** el montaje físico de RA2.3 ya no está disponible, por eso el activo físico se demuestra con el emulador. El firmware real está escrito con el mismo mapa de registros, pero no ha sido probado en placa.
 
 ---
