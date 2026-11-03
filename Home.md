@@ -6,7 +6,7 @@
 **Actividad:** Gemelo digital de la automatización de RA2.3
 **Herramientas:** CODESYS 3.5 (Control Win V3, ladder, HMI), ESP32 (Arduino / Modbus TCP / MQTT), Ubidots STEM, Python (emulador y pruebas)
 
-> Esta página es la síntesis del gemelo digital. La entrega anterior (lógica combinacional, tabla de verdad, mapas de Karnaugh, CODESYS, OpenPLC y montaje con Arduino Uno) se conserva íntegra en [RA2.3 Lógica combinacional (entrega anterior)](RA2.3-Logica-combinacional-entrega-anterior). El código está en el [repositorio](https://github.com/camilorafe/Tarea-Tanque-ACP-Camilo) y el guion de la sustentación en [Guion de sustentación](Guion-de-sustentacion).
+> Esta página es la síntesis del gemelo digital. La entrega anterior (lógica combinacional, tabla de verdad, mapas de Karnaugh, CODESYS, OpenPLC y montaje con Arduino Uno) se conserva íntegra en [RA2.3 Lógica combinacional (entrega anterior)](RA2.3-Logica-combinacional-entrega-anterior). El código está en el [repositorio](https://github.com/camilorafe/Tarea-Tanque-ACP-Camilo).
 
 ---
 
